@@ -1,152 +1,223 @@
 "use client";
 
-import { Apple, Play, ShieldCheck, TrendingUp, Wallet } from "lucide-react";
+import {
+	Apple,
+	ArrowDownLeft,
+	ArrowUpRight,
+	Banknote,
+	Bell,
+	Home,
+	PiggyBank,
+	Play,
+	Plus,
+	ShieldCheck,
+	TrendingUp,
+	User,
+	Wallet,
+	Zap,
+} from "lucide-react";
+
+// To show a real screenshot instead of the built-in screen, set this to "/app.png".
+const APP_SCREENSHOT: string | null = null;
+
+const trust = [
+	{
+		icon: ShieldCheck,
+		title: "Bank-grade security",
+		text: "256-bit AES encryption",
+	},
+	{ icon: Wallet, title: "Zero hidden fees", text: "See costs up front" },
+	{
+		icon: TrendingUp,
+		title: "Real-time tracking",
+		text: "Every naira, as it moves",
+	},
+];
+
+const actions = [
+	{ icon: Plus, label: "Add" },
+	{ icon: ArrowUpRight, label: "Send" },
+	{ icon: PiggyBank, label: "Save" },
+	{ icon: Banknote, label: "Borrow" },
+];
+
+const transactions = [
+	{
+		icon: ArrowDownLeft,
+		name: "Salary",
+		meta: "Today, 09:12",
+		amount: "+₦450,000",
+		credit: true,
+	},
+	{
+		icon: Zap,
+		name: "Electricity",
+		meta: "Yesterday",
+		amount: "−₦15,000",
+		credit: false,
+	},
+];
+
+function AppScreen() {
+	return (
+		<div className="flex h-full flex-col bg-slate-50 text-slate-900">
+			<div className="bg-[#0A1B2E] px-5 pb-6 pt-12 text-white">
+				<div className="flex items-center justify-between">
+					<div className="flex items-center gap-2.5">
+						<div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0092DD] text-xs font-semibold">
+							AO
+						</div>
+						<p className="text-xs text-slate-300">Good afternoon, Ada</p>
+					</div>
+					<Bell size={17} className="text-slate-300" />
+				</div>
+				<p className="mt-6 text-[11px] text-slate-400">Total balance</p>
+				<p className="mt-1 text-[30px] font-semibold tracking-tight tabular-nums">
+					₦1,284,500<span className="text-lg text-slate-400">.00</span>
+				</p>
+				<div className="mt-5 grid grid-cols-4 gap-2">
+					{actions.map(({ icon: Icon, label }) => (
+						<div key={label} className="flex flex-col items-center gap-1.5">
+							<div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+								<Icon size={18} />
+							</div>
+							<span className="text-[10px] text-slate-300">{label}</span>
+						</div>
+					))}
+				</div>
+			</div>
+
+			<div className="min-h-0 flex-1 space-y-3 px-4 pt-4">
+				<div className="rounded-2xl border border-slate-200/70 bg-white p-4">
+					<div className="flex justify-between text-xs">
+						<span className="font-semibold">Rent goal</span>
+						<span className="text-slate-500">68%</span>
+					</div>
+					<div className="mt-2.5 h-1.5 rounded-full bg-slate-100">
+						<div className="h-full w-[68%] rounded-full bg-[#0092DD]" />
+					</div>
+					<p className="mt-2 text-[10px] text-slate-500">
+						₦816,000 of ₦1,200,000
+					</p>
+				</div>
+
+				<div className="rounded-2xl border border-slate-200/70 bg-white px-4 py-1">
+					{transactions.map(({ icon: Icon, name, meta, amount, credit }) => (
+						<div
+							key={name}
+							className="flex items-center gap-3 border-b border-slate-100 py-3 last:border-0">
+							<div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+								<Icon size={15} />
+							</div>
+							<div className="flex-1">
+								<p className="text-xs font-medium">{name}</p>
+								<p className="text-[10px] text-slate-400">{meta}</p>
+							</div>
+							<p
+								className={`text-xs font-semibold tabular-nums ${credit ? "text-emerald-600" : ""}`}>
+								{amount}
+							</p>
+						</div>
+					))}
+				</div>
+			</div>
+
+			<div className="flex justify-around border-t border-slate-200 bg-white pb-5 pt-3 text-slate-400">
+				<Home size={19} className="text-[#0092DD]" />
+				<Wallet size={19} />
+				<TrendingUp size={19} />
+				<User size={19} />
+			</div>
+		</div>
+	);
+}
 
 export default function Hero() {
 	return (
-		<section
-			className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden bg-white"
-			style={{
-				backgroundImage: `
-                    radial-gradient(circle at 1px 1px, #cbd5e1 1.5px, transparent 0),
-                    linear-gradient(to right, #f1f5f9 1px, transparent 1px),
-                    linear-gradient(to bottom, #f1f5f9 1px, transparent 1px)
-                `,
-				backgroundSize: `32px 32px, 64px 64px, 64px 64px`,
-			}}>
-			{/* Ambient Brand Glow */}
-			<div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-gradient-to-tr from-[#0092DD]/15 to-indigo-500/10 blur-[100px] rounded-full pointer-events-none -z-10" />
-
-			<div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
-				<div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-					{/* Left Column: Copy & Hero Specific CTAs */}
+		<section className="overflow-hidden bg-white pb-16 pt-28 sm:pt-36 lg:pb-24">
+			<div className="mx-auto max-w-7xl px-5 sm:px-8">
+				<div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
 					<div>
-						{/* Live Badge */}
-						<div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50/90 backdrop-blur-xs border border-slate-200/80 text-slate-700 text-xs font-medium mb-6 shadow-xs">
-							<span className="w-1.5 h-1.5 rounded-full bg-[#0092DD] animate-pulse" />
-							<span>Now available on iOS & Android</span>
-						</div>
-
-						{/* Heading */}
-						<h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-							Smart finance.
-							<br />
-							<span className="text-[#0092DD]">Real growth.</span>
-						</h1>
-
-						<p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-							Budget smarter, save effortlessly, borrow safely, and turn assets
-							into cash. FinCare is your all-in-one personal finance companion —
-							built for the way you live.
+						<p className="text-sm font-semibold text-[#0077B6]">
+							Now on iOS and Android
 						</p>
 
-						{/* Hero-Specific Download Buttons */}
-						<div className="mt-8 flex flex-wrap items-center gap-3">
+						<h1 className="mt-4 text-[2.75rem] font-semibold leading-[1.04] tracking-[-0.035em] text-[#0A1B2E] sm:text-6xl lg:text-[4.25rem]">
+							Smart finance.
+							<br />
+							Real growth.
+						</h1>
+
+						<p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">
+							Budget, save, borrow and turn assets into cash in one app. FinCare
+							is your personal finance companion, built for the way you live.
+						</p>
+
+						<div className="mt-9 flex flex-col gap-3 sm:flex-row">
 							<a
 								href="https://apps.apple.com/app/fincare"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-all duration-150 shadow-sm active:scale-[0.98]">
-								<Apple size={22} className="flex-shrink-0" />
-								<div className="text-left leading-none">
-									<div className="text-[10px] font-medium uppercase tracking-wide opacity-70 mb-1">
-										Download on
-									</div>
-									<div className="text-sm font-semibold tracking-tight">
-										App Store
-									</div>
-								</div>
+								className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#0A1B2E] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#15304F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0092DD]">
+								<Apple size={18} />
+								Download on App Store
 							</a>
-
 							<a
 								href="https://play.google.com/store/apps/details?id=com.fincare"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white text-slate-900 border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 shadow-xs active:scale-[0.98]">
-								<Play
-									size={20}
-									className="flex-shrink-0 fill-current text-slate-800"
-								/>
-								<div className="text-left leading-none">
-									<div className="text-[10px] font-medium uppercase tracking-wide opacity-60 mb-1">
-										Get it on
-									</div>
-									<div className="text-sm font-semibold tracking-tight">
-										Google Play
-									</div>
-								</div>
+								className="inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-300 px-7 py-3.5 text-sm font-semibold text-[#0A1B2E] transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0092DD]">
+								<Play size={16} className="fill-current" />
+								Get it on Google Play
 							</a>
 						</div>
 
-						{/* Trust Badges */}
-						<div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm font-medium text-slate-600">
-							<div className="flex items-center gap-2">
-								<ShieldCheck size={18} className="text-[#0092DD]" />
-								Bank-grade security
-							</div>
-							<div className="flex items-center gap-2">
-								<Wallet size={18} className="text-[#0092DD]" />
-								Zero hidden fees
-							</div>
-							<div className="flex items-center gap-2">
-								<TrendingUp size={18} className="text-[#0092DD]" />
-								Real-time tracking
-							</div>
-						</div>
+						<dl className="mt-12 grid gap-6 border-t border-slate-200 pt-8 sm:grid-cols-3">
+							{trust.map(({ icon: Icon, title, text }) => (
+								<div key={title}>
+									<Icon size={20} className="text-[#0092DD]" />
+									<dt className="mt-3 text-sm font-semibold text-[#0A1B2E]">
+										{title}
+									</dt>
+									<dd className="mt-1 text-sm text-slate-500">{text}</dd>
+								</div>
+							))}
+						</dl>
 					</div>
 
-					{/* Right Column: Light Phone Mockup */}
-					<div className="relative hidden lg:flex justify-center items-center">
-						<div className="relative group">
-							{/* Outer Ambient Glow */}
-							<div className="absolute inset-4 bg-[#0092DD]/15 rounded-[50px] blur-2xl group-hover:bg-[#0092DD]/20 transition-all duration-500" />
-
-							{/* Phone Chassis */}
-							<div className="relative w-[310px] h-[630px] rounded-[48px] bg-slate-100 p-1 shadow-2xl border-4 border-slate-200/90 ring-1 ring-slate-300/60">
-								{/* Dynamic Island */}
-								<div className="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-4 bg-slate-900 rounded-full z-30 flex items-center justify-center">
-									<div className="w-2.5 h-2.5 rounded-full bg-slate-800 ml-auto mr-2" />
-								</div>
-
-								{/* Screen Container */}
-								<div className="relative w-full h-full rounded-[38px] overflow-hidden bg-white border border-slate-200/80">
-									<img
-										src="/app.png"
-										alt="FinCare Mobile App Interface"
-										className="w-full h-full object-cover object-top"
-									/>
+					<figure className="relative">
+						<div className="relative flex justify-center rounded-[2rem] bg-[#EAF5FC] py-10 sm:py-12">
+							<div className="relative h-[600px] w-[292px] rounded-[3rem] bg-[#111418] p-[9px] shadow-[0_40px_70px_-30px_rgba(10,27,46,0.5)] ring-1 ring-black/10">
+								<div className="absolute left-1/2 top-[18px] z-10 h-6 w-20 -translate-x-1/2 rounded-full bg-black" />
+								<div className="h-full w-full overflow-hidden rounded-[2.5rem] bg-white">
+									{APP_SCREENSHOT ? (
+										<img
+											src={APP_SCREENSHOT}
+											alt="FinCare mobile app"
+											className="h-full w-full object-cover object-top"
+										/>
+									) : (
+										<AppScreen />
+									)}
 								</div>
 							</div>
 
-							{/* Floating Card 1: Daily Return */}
-							<div className="absolute -left-10 top-28 bg-white/95 backdrop-blur-md rounded-2xl shadow-lg p-3.5 border border-slate-100 flex items-center gap-3">
-								<div className="w-9 h-9 rounded-xl bg-[#0092DD]/10 flex items-center justify-center text-[#0092DD]">
+							<div className="absolute right-1 top-4 flex items-center gap-3 rounded-2xl bg-white p-3.5 pr-5 shadow-[0_16px_40px_-12px_rgba(10,27,46,0.25)] sm:right-6">
+								<div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
 									<TrendingUp size={18} />
 								</div>
 								<div>
-									<p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
-										Daily Return
-									</p>
-									<p className="text-xs font-bold text-slate-900">+₦3,420.00</p>
-								</div>
-							</div>
-
-							{/* Floating Card 2: Security Badge */}
-							<div className="absolute -right-8 bottom-28 bg-white/95 backdrop-blur-md rounded-2xl shadow-lg p-3.5 border border-slate-100 flex items-center gap-3">
-								<div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
-									<ShieldCheck size={18} />
-								</div>
-								<div>
-									<p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
-										Encrypted
-									</p>
-									<p className="text-xs font-bold text-slate-900">
-										256-bit AES
+									<p className="text-xs text-slate-500">Daily return</p>
+									<p className="text-sm font-semibold tabular-nums text-[#0A1B2E]">
+										+₦3,420.00
 									</p>
 								</div>
 							</div>
 						</div>
-					</div>
+						<figcaption className="mt-3 text-center text-xs text-slate-400">
+							App screen and figures are illustrative.
+						</figcaption>
+					</figure>
 				</div>
 			</div>
 		</section>

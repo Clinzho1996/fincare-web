@@ -1,182 +1,128 @@
 "use client";
 
-import { Mail, ShieldCheck } from "lucide-react";
+import { Lock, Mail, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import DownloadButtons from "./DownloadButtons";
 
+const columns = [
+	{
+		title: "Product",
+		links: [
+			{ label: "Smart budgeting", href: "#budgeting" },
+			{ label: "Automated savings", href: "#savings" },
+			{ label: "Transparent loans", href: "#loans" },
+			{ label: "Live auctions", href: "#auctions" },
+		],
+	},
+	{
+		title: "Company",
+		links: [
+			{ label: "About us", href: "#" },
+			{ label: "Careers", href: "#" },
+			{ label: "Press and media", href: "#" },
+			{ label: "Contact", href: "#" },
+		],
+	},
+	{
+		title: "Legal and security",
+		links: [
+			{ label: "Terms of service", href: "#" },
+			{ label: "Privacy policy", href: "/privacy" },
+			{ label: "Security", href: "#" },
+		],
+	},
+];
+
+// Add your licence and regulator wording here, exactly as approved. Hidden while empty.
+const REGULATORY_DISCLOSURE = "";
+
+const focusRing =
+	"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0092DD]";
+
 export default function Footer() {
 	return (
-		<footer className="bg-slate-900 text-white pt-20 pb-10 border-t border-slate-800 relative overflow-hidden">
-			{/* Background Glow */}
-			<div className="absolute top-0 left-1/4 w-[500px] h-[300px] bg-[#0092DD]/5 blur-[120px] rounded-full pointer-events-none" />
+		<footer className="bg-[#0A1B2E] text-white">
+			<div className="mx-auto max-w-7xl px-5 sm:px-8">
+				{/* Download band */}
+				<div className="flex flex-col gap-6 border-b border-white/10 py-12 lg:flex-row lg:items-center lg:justify-between">
+					<div>
+						<h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+							Get the FinCare app
+						</h2>
+						<p className="mt-2 text-slate-300">
+							Budget, save, borrow and bid from your phone.
+						</p>
+					</div>
+					<DownloadButtons size="sm" />
+				</div>
 
-			<div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
-					{/* Brand Column */}
-					<div className="lg:col-span-2">
-						<div className="flex items-center gap-2.5 mb-4">
+				<div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+					{/* Brand */}
+					<div className="col-span-2 md:col-span-3 lg:col-span-1">
+						<div className="flex items-center gap-2.5">
 							<Image
 								src="/favicon.png"
-								alt="FinCare Logo"
-								width={40}
-								height={40}
-								className="w-10 h-10"
+								alt=""
+								width={36}
+								height={36}
+								className="h-9 w-9"
 							/>
-							<span className="font-extrabold text-xl tracking-tight text-white">
+							<span className="text-xl font-semibold tracking-tight">
 								FinCare
 							</span>
 						</div>
-						<p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-							Your all-in-one finance companion. Budget, save, borrow, and bid —
-							all from a single secure app.
+						<p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+							Your all-in-one finance companion, in a single secure app.
 						</p>
-
-						{/* Social Links */}
-						<div className="mt-6 flex items-center gap-2.5">
-							{[
-								{
-									icon: Mail,
-									href: "mailto:hello@fincare.app",
-									label: "Email",
-								},
-							].map((s) => {
-								const Icon = s.icon;
-								return (
-									<a
-										key={s.label}
-										href={s.href}
-										aria-label={s.label}
-										className="w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#0092DD] hover:border-[#0092DD] transition-all duration-200">
-										<Icon size={16} />
-									</a>
-								);
-							})}
-						</div>
-
-						{/* Download CTA in Footer */}
-						<div className="mt-8">
-							<p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-								Get the FinCare App
-							</p>
-							<DownloadButtons size="sm" />
-						</div>
+						<a
+							href="mailto:hello@fincare.app"
+							className={`mt-6 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#4CC0F5] ${focusRing}`}>
+							<Mail size={16} />
+							hello@fincare.app
+						</a>
 					</div>
 
-					{/* Product Links */}
-					<div>
-						<h4 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">
-							Product
-						</h4>
-						<ul className="space-y-3 text-sm text-slate-400">
-							<li>
-								<a
-									href="#budgeting"
-									className="hover:text-[#0092DD] transition-colors">
-									Smart Budgeting
-								</a>
-							</li>
-							<li>
-								<a
-									href="#savings"
-									className="hover:text-[#0092DD] transition-colors">
-									Automated Savings
-								</a>
-							</li>
-							<li>
-								<a
-									href="#loans"
-									className="hover:text-[#0092DD] transition-colors">
-									Transparent Loans
-								</a>
-							</li>
-							<li>
-								<a
-									href="#auctions"
-									className="hover:text-[#0092DD] transition-colors">
-									Live Auctions
-								</a>
-							</li>
-						</ul>
-					</div>
-
-					{/* Company Links */}
-					<div>
-						<h4 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">
-							Company
-						</h4>
-						<ul className="space-y-3 text-sm text-slate-400">
-							<li>
-								<a href="#" className="hover:text-[#0092DD] transition-colors">
-									About Us
-								</a>
-							</li>
-							<li>
-								<a href="#" className="hover:text-[#0092DD] transition-colors">
-									Careers
-								</a>
-							</li>
-							<li>
-								<a href="#" className="hover:text-[#0092DD] transition-colors">
-									Press & Media
-								</a>
-							</li>
-							<li>
-								<a href="#" className="hover:text-[#0092DD] transition-colors">
-									Contact
-								</a>
-							</li>
-						</ul>
-					</div>
-
-					{/* Legal Links */}
-					<div>
-						<h4 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">
-							Legal & Security
-						</h4>
-						<ul className="space-y-3 text-sm text-slate-400">
-							<li>
-								<a href="#" className="hover:text-[#0092DD] transition-colors">
-									Terms of Service
-								</a>
-							</li>
-							<li>
-								<a
-									href="/privacy"
-									className="hover:text-[#0092DD] transition-colors">
-									Privacy Policy
-								</a>
-							</li>
-							<li>
-								<a
-									href="#"
-									className="hover:text-[#0092DD] border-b border-dotted border-slate-600 pb-0.5 inline-flex items-center gap-1.5 transition-colors">
-									<ShieldCheck size={14} className="text-emerald-400" />
-									Security First
-								</a>
-							</li>
-							<li>
-								<a
-									href="mailto:hello@fincare.app"
-									className="hover:text-[#0092DD] inline-flex items-center gap-2 text-slate-300 font-medium transition-colors mt-1">
-									<Mail size={14} className="text-[#0092DD]" />
-									hello@fincare.app
-								</a>
-							</li>
-						</ul>
-					</div>
+					{columns.map((column) => (
+						<nav key={column.title} aria-label={column.title}>
+							<h3 className="text-sm font-semibold text-white">
+								{column.title}
+							</h3>
+							<ul className="mt-4 space-y-3 text-sm">
+								{column.links.map((link) => (
+									<li key={link.label}>
+										<a
+											href={link.href}
+											className={`text-slate-400 transition-colors hover:text-white ${focusRing}`}>
+											{link.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</nav>
+					))}
 				</div>
 
-				{/* Bottom Bar */}
-				<div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-					<div>
+				{REGULATORY_DISCLOSURE && (
+					<p className="border-t border-white/10 py-6 text-xs leading-relaxed text-slate-400">
+						{REGULATORY_DISCLOSURE}
+					</p>
+				)}
+
+				<div className="flex flex-col gap-4 border-t border-white/10 py-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+					<p>
 						© {new Date().getFullYear()} FinCare Technologies Ltd. All rights
 						reserved.
-					</div>
-					<div className="flex items-center gap-6">
-						<span>NDPR Compliant</span>
-						<span>•</span>
-						<span>AES-256 Encrypted</span>
-					</div>
+					</p>
+					<ul className="flex flex-wrap gap-x-6 gap-y-2">
+						<li className="flex items-center gap-1.5">
+							<ShieldCheck size={14} />
+							NDPA compliant
+						</li>
+						<li className="flex items-center gap-1.5">
+							<Lock size={14} />
+							AES-256 encrypted
+						</li>
+					</ul>
 				</div>
 			</div>
 		</footer>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -11,101 +11,118 @@ const links = [
 	{ label: "Auctions", href: "#auctions" },
 ];
 
+const focusRing =
+	"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0092DD]";
+
 export default function Navbar() {
 	const [scrolled, setScrolled] = useState(false);
 	const [open, setOpen] = useState(false);
+	const [logoMissing, setLogoMissing] = useState(false);
 
 	useEffect(() => {
-		const onScroll = () => setScrolled(window.window.scrollY > 20);
-		window.addEventListener("scroll", onScroll);
+		const onScroll = () => setScrolled(window.scrollY > 8);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
+	// While the mobile menu is open: lock scrolling, and close on Escape or a wider screen.
 	useEffect(() => {
-		document.body.style.overflow = open ? "hidden" : "unset";
+		if (!open) return;
+		const desktop = window.matchMedia("(min-width: 768px)");
+		const close = () => setOpen(false);
+		const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+
+		document.body.style.overflow = "hidden";
+		window.addEventListener("keydown", onKey);
+		desktop.addEventListener("change", close);
+		return () => {
+			document.body.style.overflow = "";
+			window.removeEventListener("keydown", onKey);
+			desktop.removeEventListener("change", close);
+		};
 	}, [open]);
 
 	return (
-		<header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 transition-all duration-300">
+		<header
+			className={`fixed inset-x-0 top-0 z-50 border-b bg-white transition-shadow ${
+				scrolled || open
+					? "border-slate-200 shadow-[0_8px_24px_-18px_rgba(10,27,46,0.35)]"
+					: "border-transparent"
+			}`}>
 			<nav
-				className={`max-w-6xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between rounded-full transition-all duration-300 ${
-					scrolled
-						? "bg-white dark:bg-white backdrop-blur-xl border border-neutral-200/80 dark:border-white/10 shadow-sm"
-						: "bg-transparent border border-transparent"
-				}`}>
-				{/* Logo Image Placeholder */}
-				<a href="/" className="flex items-center gap-2.5 group">
-					<div className="relative  overflow-hidden flex items-center justify-center ">
-						{/* Replace src with your image path */}
+				aria-label="Main"
+				className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+				<a href="/" className={`flex items-center rounded ${focusRing}`}>
+					{logoMissing ? (
+						<span className="text-xl font-semibold tracking-tight text-[#0A1B2E]">
+							FinCare
+						</span>
+					) : (
 						<img
-							src="/logo.png"
-							alt="FinCare Logo"
-							className="w-20 h-full object-contain p-1.5 transition-transform group-hover:scale-105"
-							onError={(e) => {
-								(e.currentTarget as HTMLImageElement).style.display = "none";
+							ref={(img) => {
+								if (img?.complete && img.naturalWidth === 0)
+									setLogoMissing(true);
 							}}
+							onError={() => setLogoMissing(true)}
+							src="/logo.png"
+							alt="FinCare"
+							className="h-9 w-auto object-contain"
 						/>
-					</div>
+					)}
 				</a>
 
-				{/* Desktop Nav Links */}
-				<ul className="hidden md:flex items-center gap-1 bg-neutral-100/70 dark:bg-white p-1 rounded-full border border-neutral-200/60 dark:border-neutral-700/50">
-					{links.map((l) => (
-						<li key={l.href}>
+				<ul className="hidden items-center gap-1 md:flex">
+					{links.map((link) => (
+						<li key={link.href}>
 							<a
-								href={l.href}
-								className="px-3.5 py-1.5 text-xs font-medium text-neutral-600 hover:text-[#0092DD] dark:text-neutral-400 dark:hover:text-[#0092DD] rounded-full transition-colors hover:bg-white dark:hover:bg-neutral-900">
-								{l.label}
+								href={link.href}
+								className={`rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-[#0A1B2E] lg:px-4 ${focusRing}`}>
+								{link.label}
 							</a>
 						</li>
 					))}
 				</ul>
 
-				{/* Desktop CTA Button */}
-				<div className="hidden md:flex items-center">
-					<a
-						href="#download"
-						className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0092DD] hover:bg-[#0082c5] text-white text-xs font-medium transition-all shadow-sm shadow-[#0092DD]/20 active:scale-[0.98]">
-						<span>Get the App</span>
-						<ArrowUpRight size={14} className="opacity-80" />
-					</a>
-				</div>
+				<a
+					href="#download"
+					className={`hidden rounded-full bg-[#0A1B2E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#15304F] md:block ${focusRing}`}>
+					Get the app
+				</a>
 
-				{/* Mobile Menu Toggle Button */}
 				<button
-					className="md:hidden p-2 text-neutral-700 dark:text-neutral-300 hover:text-[#0092DD] rounded-full transition-colors"
+					type="button"
+					className={`-mr-2 rounded-full p-2 text-[#0A1B2E] md:hidden ${focusRing}`}
 					onClick={() => setOpen(!open)}
-					aria-label="Toggle navigation menu"
-					aria-expanded={open}>
-					{open ? <X size={20} /> : <Menu size={20} />}
+					aria-label={open ? "Close menu" : "Open menu"}
+					aria-expanded={open}
+					aria-controls="mobile-menu">
+					{open ? <X size={24} /> : <Menu size={24} />}
 				</button>
 			</nav>
 
-			{/* Mobile Navigation Sheet */}
 			{open && (
-				<div className="fixed inset-0 top-[72px] z-40 bg-neutral-950/20 dark:bg-black/40 backdrop-blur-sm md:hidden animate-in fade-in duration-200">
-					<div className="mx-4 p-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-xl flex flex-col gap-3 animate-in slide-in-from-top-4 duration-200">
-						<div className="flex flex-col gap-1">
-							{links.map((l) => (
+				<div
+					id="mobile-menu"
+					className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-8 md:hidden">
+					<ul className="divide-y divide-slate-100">
+						{links.map((link) => (
+							<li key={link.href}>
 								<a
-									key={l.href}
-									href={l.href}
+									href={link.href}
 									onClick={() => setOpen(false)}
-									className="px-3 py-2.5 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-[#0092DD] hover:bg-[#0092DD]/5 rounded-xl transition-colors">
-									{l.label}
+									className="block py-4 text-lg font-medium text-[#0A1B2E]">
+									{link.label}
 								</a>
-							))}
-						</div>
-						<div className="pt-2 border-t border-neutral-100 dark:border-neutral-800">
-							<a
-								href="#download"
-								onClick={() => setOpen(false)}
-								className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-[#0092DD] hover:bg-[#0082c5] text-white text-sm font-medium transition-colors">
-								<span>Get the App</span>
-								<ArrowUpRight size={16} />
-							</a>
-						</div>
-					</div>
+							</li>
+						))}
+					</ul>
+					<a
+						href="#download"
+						onClick={() => setOpen(false)}
+						className="mt-6 block rounded-full bg-[#0A1B2E] py-3.5 text-center text-sm font-semibold text-white">
+						Get the app
+					</a>
 				</div>
 			)}
 		</header>

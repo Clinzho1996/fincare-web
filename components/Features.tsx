@@ -1,12 +1,15 @@
 "use client";
 
-import {
-	Banknote,
-	Gavel,
-	PieChart,
-	PiggyBank,
-	ShieldCheck,
-} from "lucide-react";
+import { Banknote, Check, Gavel, PieChart, PiggyBank } from "lucide-react";
+import { useState } from "react";
+
+interface SampleScreen {
+	label: string;
+	value: string;
+	note: string;
+	rows: { name: string; meta: string; value: string; progress?: number }[];
+	action: string;
+}
 
 interface MainFeature {
 	id: string;
@@ -15,9 +18,9 @@ interface MainFeature {
 	description: string;
 	bullets: string[];
 	icon: typeof PieChart;
-	accent: "primary" | "accent" | "warning";
 	appScreenshotSrc: string;
-	reverse?: boolean;
+	/** Shown only if the screenshot fails to load. Figures are made up. */
+	sample: SampleScreen;
 }
 
 const mainFeatures: MainFeature[] = [
@@ -33,9 +36,33 @@ const mainFeatures: MainFeature[] = [
 			"Automated income allocation rules",
 		],
 		icon: PieChart,
-		accent: "primary",
 		appScreenshotSrc: "/budg.png",
-		reverse: false,
+		sample: {
+			label: "Spent in December",
+			value: "₦186,400",
+			note: "of ₦300,000 budget",
+			rows: [
+				{
+					name: "Food",
+					meta: "₦74,000 of ₦100,000",
+					value: "74%",
+					progress: 74,
+				},
+				{
+					name: "Transport",
+					meta: "₦42,400 of ₦80,000",
+					value: "53%",
+					progress: 53,
+				},
+				{
+					name: "Bills",
+					meta: "₦70,000 of ₦120,000",
+					value: "58%",
+					progress: 58,
+				},
+			],
+			action: "Set a budget",
+		},
 	},
 	{
 		id: "savings",
@@ -49,9 +76,33 @@ const mainFeatures: MainFeature[] = [
 			"Competitive interest rates credited monthly",
 		],
 		icon: PiggyBank,
-		accent: "accent",
 		appScreenshotSrc: "/save.png",
-		reverse: true,
+		sample: {
+			label: "Total saved",
+			value: "₦1,066,000",
+			note: "across 3 vaults",
+			rows: [
+				{
+					name: "Rent",
+					meta: "₦816,000 of ₦1,200,000",
+					value: "68%",
+					progress: 68,
+				},
+				{
+					name: "Emergency",
+					meta: "₦150,000 of ₦500,000",
+					value: "30%",
+					progress: 30,
+				},
+				{
+					name: "Laptop",
+					meta: "₦100,000 of ₦400,000",
+					value: "25%",
+					progress: 25,
+				},
+			],
+			action: "Create a vault",
+		},
 	},
 	{
 		id: "loans",
@@ -65,9 +116,23 @@ const mainFeatures: MainFeature[] = [
 			"Zero early repayment penalties",
 		],
 		icon: Banknote,
-		accent: "primary",
 		appScreenshotSrc: "/loan.png",
-		reverse: false,
+		sample: {
+			label: "Loan balance",
+			value: "₦120,000",
+			note: "Next payment 28 Dec",
+			rows: [
+				{
+					name: "Repaid",
+					meta: "₦80,000 of ₦200,000",
+					value: "40%",
+					progress: 40,
+				},
+				{ name: "28 December", meta: "Upcoming", value: "₦40,000" },
+				{ name: "28 January", meta: "Scheduled", value: "₦40,000" },
+			],
+			action: "Make a repayment",
+		},
 	},
 	{
 		id: "auctions",
@@ -81,42 +146,52 @@ const mainFeatures: MainFeature[] = [
 			"Verified appraisal for all listed assets",
 		],
 		icon: Gavel,
-		accent: "warning",
 		appScreenshotSrc: "/auc.png",
-		reverse: true,
+		sample: {
+			label: "Current bid",
+			value: "₦245,000",
+			note: "Laptop, ends in 2h 14m",
+			rows: [
+				{ name: "Bidder 14", meta: "1 min ago", value: "₦245,000" },
+				{ name: "You", meta: "4 min ago", value: "₦240,000" },
+				{ name: "Bidder 7", meta: "9 min ago", value: "₦232,000" },
+			],
+			action: "Place a bid",
+		},
 	},
 ];
 
 export default function Features() {
 	return (
 		<div id="features" className="bg-white">
-			{/* Section Header */}
-			<div className="pt-20 sm:pt-28 max-w-2xl mx-auto text-center px-5 sm:px-8">
-				<div className="inline-block text-xs font-extrabold uppercase tracking-wider mb-3 px-3 py-1 rounded-full bg-[#0092DD]/10 text-[#0092DD]">
-					Everything you need
+			<div className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28">
+				<div className="max-w-2xl">
+					<p className="text-sm font-semibold text-[#0077B6]">
+						Everything you need
+					</p>
+					<h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-[#0A1B2E] sm:text-5xl">
+						One app. Four pillars of your financial life.
+					</h2>
+					<p className="mt-5 text-lg leading-relaxed text-slate-600">
+						From planning to earning, FinCare covers the full journey, so you
+						can spend with confidence and grow with intention.
+					</p>
 				</div>
-				<h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-					One app. Four pillars of your financial life.
-				</h2>
-				<p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
-					From planning to earning, FinCare covers the full journey — so you can
-					spend with confidence and grow with intention.
-				</p>
 			</div>
 
-			{/* Main Feature Sections (Alternating Layouts) */}
-			<div className="mt-12">
-				{mainFeatures.map((f) => (
-					<FeatureSection key={f.id} {...f} />
+			<div className="mt-6">
+				{mainFeatures.map((feature, index) => (
+					<FeatureSection
+						key={feature.id}
+						{...feature}
+						reverse={index % 2 === 1}
+					/>
 				))}
 			</div>
 		</div>
 	);
 }
 
-{
-	/* Internal Sub-component for individual Feature Rows */
-}
 function FeatureSection({
 	id,
 	eyebrow,
@@ -124,164 +199,118 @@ function FeatureSection({
 	description,
 	bullets,
 	icon: Icon,
-	reverse = false,
-	accent = "primary",
 	appScreenshotSrc,
-}: MainFeature) {
-	const accentMap = {
-		primary: {
-			text: "text-[#0092DD]",
-			bg: "bg-[#0092DD]/10",
-			border: "border-[#0092DD]/20",
-			glow: "bg-[#0092DD]/15",
-		},
-		accent: {
-			text: "text-emerald-600",
-			bg: "bg-emerald-500/10",
-			border: "border-emerald-500/20",
-			glow: "bg-emerald-500/15",
-		},
-		warning: {
-			text: "text-amber-600",
-			bg: "bg-amber-500/10",
-			border: "border-amber-500/20",
-			glow: "bg-amber-500/15",
-		},
-	}[accent];
+	sample,
+	reverse,
+}: MainFeature & { reverse: boolean }) {
+	const [missing, setMissing] = useState(false);
 
 	return (
-		<section
-			id={id}
-			className="py-16 sm:py-24 border-b border-slate-100 last:border-b-0 overflow-hidden">
-			<div className="max-w-7xl mx-auto px-5 sm:px-8">
-				<div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-					{/* App Mockup Column */}
-					<div className={reverse ? "lg:order-2" : "lg:order-1"}>
-						<div className="relative flex justify-center items-center">
-							<div className="relative group">
-								{/* Ambient Background Glow */}
-								<div
-									className={`absolute inset-4 ${accentMap.glow} rounded-[50px] blur-2xl group-hover:opacity-100 transition-all duration-500 pointer-events-none`}
-								/>
+		<section id={id} className="scroll-mt-24 py-10 sm:py-16">
+			<div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+				<div className={reverse ? "lg:order-2" : undefined}>
+					<div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF5FC] text-[#0077B6]">
+						<Icon size={22} />
+					</div>
+					<p className="mt-6 text-sm font-semibold text-[#0077B6]">{eyebrow}</p>
+					<h3 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.02em] text-[#0A1B2E] sm:text-4xl">
+						{title}
+					</h3>
+					<p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
+						{description}
+					</p>
+					<ul className="mt-8 max-w-lg divide-y divide-slate-200 border-y border-slate-200">
+						{bullets.map((bullet) => (
+							<li
+								key={bullet}
+								className="flex items-start gap-3 py-4 text-sm font-medium text-slate-700">
+								<Check size={18} className="shrink-0 text-[#0092DD]" />
+								{bullet}
+							</li>
+						))}
+					</ul>
+				</div>
 
-								{/* Phone Chassis */}
-								<div className="relative w-[280px] sm:w-[300px] h-[570px] sm:h-[610px] rounded-[48px] bg-slate-100 p-3 shadow-2xl border-4 border-slate-200 ring-1 ring-slate-300/60">
-									{/* Dynamic Island Notch */}
-									<div className="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-4 bg-slate-900 rounded-full z-30 flex items-center justify-center">
-										<div className="w-2.5 h-2.5 rounded-full bg-slate-800 ml-auto mr-2" />
-									</div>
-
-									{/* Screen Container */}
-									<div className="relative w-full h-full rounded-[38px] overflow-hidden bg-white border border-slate-200/80">
-										<img
-											src={appScreenshotSrc}
-											alt={`${title} Screen`}
-											className="w-full h-full object-cover object-top"
-											onError={(e) => {
-												const target = e.currentTarget;
-												target.style.display = "none";
-												if (target.parentElement) {
-													const fallback = document.createElement("div");
-													fallback.className =
-														"w-full h-full bg-slate-50 p-6 pt-16 flex flex-col justify-between text-slate-900 font-sans";
-													fallback.innerHTML = `
-                                                        <div>
-                                                            <div className="flex justify-between items-center text-[10px] font-semibold text-slate-400 mb-6">
-                                                                <span>9:41</span>
-                                                                <span>5G</span>
-                                                            </div>
-                                                            <div className="w-9 h-9 rounded-xl bg-[#0092DD]/10 border border-[#0092DD]/20 flex items-center justify-center text-[#0092DD] mb-3">
-                                                                <span className="font-bold text-xs">FC</span>
-                                                            </div>
-                                                            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${eyebrow}</p>
-                                                            <h3 className="text-xl font-extrabold text-slate-900 mt-0.5">${title}</h3>
-                                                        </div>
-                                                        <div className="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
-                                                            <p className="text-xs font-semibold text-slate-700">${eyebrow} Screen</p>
-                                                            <p className="text-[10px] text-slate-400 font-mono mt-0.5">${appScreenshotSrc}</p>
-                                                        </div>
-                                                    `;
-													target.parentElement.appendChild(fallback);
-												}
-											}}
-										/>
-									</div>
-								</div>
-
-								{/* Floating Feature Card 1 */}
-								<div className="absolute -left-6 sm:-left-8 top-24 bg-white/95 backdrop-blur-md rounded-2xl shadow-lg p-3 sm:p-3.5 border border-slate-100 flex items-center gap-3 animate-in slide-in-from-left-4 duration-500">
-									<div
-										className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl ${accentMap.bg} flex items-center justify-center ${accentMap.text}`}>
-										<Icon size={18} />
-									</div>
-									<div>
-										<p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
-											{eyebrow}
-										</p>
-										<p className={`text-xs font-extrabold ${accentMap.text}`}>
-											Active ✓
-										</p>
-									</div>
-								</div>
-
-								{/* Floating Feature Card 2 */}
-								<div className="absolute -right-6 sm:-right-8 bottom-24 bg-white/95 backdrop-blur-md rounded-2xl shadow-lg p-3 sm:p-3.5 border border-slate-100 flex items-center gap-3 animate-in slide-in-from-right-4 duration-500">
-									<div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
-										<ShieldCheck size={18} />
-									</div>
-									<div>
-										<p className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
-											Sync Status
-										</p>
-										<p className="text-xs font-bold text-slate-900">
-											Encrypted
-										</p>
-									</div>
-								</div>
+				<figure className={reverse ? "lg:order-1" : undefined}>
+					<div className="flex justify-center rounded-[2rem] bg-[#EAF5FC] py-10 sm:py-12">
+						<div className="relative h-[600px] w-[292px] rounded-[3rem] bg-[#111418] p-[9px] shadow-[0_40px_70px_-30px_rgba(10,27,46,0.5)]">
+							<div className="absolute left-1/2 top-[18px] z-10 h-6 w-20 -translate-x-1/2 rounded-full bg-black" />
+							<div className="h-full w-full overflow-hidden rounded-[2.5rem] bg-white">
+								{missing ? (
+									<Screen title={eyebrow} {...sample} />
+								) : (
+									<img
+										// Also catches images that failed before React hydrated.
+										ref={(img) => {
+											if (img?.complete && img.naturalWidth === 0)
+												setMissing(true);
+										}}
+										onError={() => setMissing(true)}
+										src={appScreenshotSrc}
+										alt={`FinCare ${eyebrow.toLowerCase()} screen`}
+										className="h-full w-full object-cover object-top"
+									/>
+								)}
 							</div>
 						</div>
 					</div>
-
-					{/* Copy Column */}
-					<div className={reverse ? "lg:order-1" : "lg:order-2"}>
-						<div
-							className={`inline-block text-xs font-extrabold uppercase tracking-wider mb-3.5 px-3 py-1 rounded-full ${accentMap.bg} ${accentMap.text}`}>
-							{eyebrow}
-						</div>
-						<h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-							{title}
-						</h2>
-						<p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
-							{description}
-						</p>
-
-						<ul className="mt-8 space-y-3.5">
-							{bullets.map((b) => (
-								<li key={b} className="flex items-start gap-3">
-									<div
-										className={`flex-shrink-0 w-5 h-5 rounded-full ${accentMap.bg} flex items-center justify-center mt-0.5`}>
-										<svg
-											className={`w-3 h-3 ${accentMap.text}`}
-											fill="none"
-											viewBox="0 0 24 24"
-											stroke="currentColor"
-											strokeWidth={3}>
-											<path
-												strokeLinecap="round"
-												strokeLinejoin="round"
-												d="M5 13l4 4L19 7"
-											/>
-										</svg>
-									</div>
-									<span className="text-slate-700 text-sm font-medium leading-normal">
-										{b}
-									</span>
-								</li>
-							))}
-						</ul>
-					</div>
-				</div>
+					{missing && (
+						<figcaption className="mt-3 text-center text-xs text-slate-500">
+							App screen and figures are illustrative.
+						</figcaption>
+					)}
+				</figure>
 			</div>
 		</section>
+	);
+}
+
+function Screen({
+	title,
+	label,
+	value,
+	note,
+	rows,
+	action,
+}: SampleScreen & { title: string }) {
+	return (
+		<div className="flex h-full flex-col bg-slate-50 text-[#0A1B2E]">
+			<div className="bg-[#0A1B2E] px-5 pb-7 pt-14 text-white">
+				<p className="text-sm font-semibold">{title}</p>
+				<p className="mt-6 text-[11px] text-slate-400">{label}</p>
+				<p className="mt-1 text-[30px] font-semibold tracking-tight tabular-nums">
+					{value}
+				</p>
+				<p className="mt-1 text-[11px] text-slate-300">{note}</p>
+			</div>
+
+			<div className="flex-1 space-y-2.5 p-4">
+				{rows.map((row) => (
+					<div
+						key={row.name}
+						className="rounded-2xl border border-slate-200/70 bg-white p-4">
+						<div className="flex justify-between gap-3 text-xs font-semibold">
+							<span>{row.name}</span>
+							<span className="tabular-nums">{row.value}</span>
+						</div>
+						<p className="mt-1 text-[10px] text-slate-500">{row.meta}</p>
+						{row.progress !== undefined && (
+							<div className="mt-2.5 h-1.5 rounded-full bg-slate-100">
+								<div
+									className="h-full rounded-full bg-[#0092DD]"
+									style={{ width: `${row.progress}%` }}
+								/>
+							</div>
+						)}
+					</div>
+				))}
+			</div>
+
+			<div className="px-4 pb-6">
+				<div className="rounded-full bg-[#0077B6] py-3 text-center text-xs font-semibold text-white">
+					{action}
+				</div>
+			</div>
+		</div>
 	);
 }
